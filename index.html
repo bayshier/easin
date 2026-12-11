@@ -322,6 +322,8 @@
     (function () {
         'use strict';
         var ICON_CDN = 'https://cdn.simpleicons.org/';
+        // 备用源：simpleicons.org 可能返回 Cloudflare 挑战，改用 jsDelivr 的 simple-icons 包
+        var ICON_FALLBACK = 'https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/';
         var LOGOS = [
             // AI 大模型
             { name: 'ChatGPT',    icon: 'chatbot',      color: '#74AA9C', url: 'https://chat.openai.com' },
@@ -371,9 +373,14 @@
             img.src = ICON_CDN + logo.icon;
             img.alt = logo.name;
             img.onerror = function () {
-                this.style.display = 'none';
+                if (!this.dataset.fallback) {          // 第一次失败：换备用 CDN
+                    this.dataset.fallback = '1';
+                    this.src = ICON_FALLBACK + logo.icon + '.svg';
+                    return;
+                }
+                this.style.display = 'none';           // 备用也失败：退回首字母
                 el.textContent = logo.name.charAt(0);
-                el.style.fontSize = '18px';
+                el.style.fontSize = '26px';
                 el.style.fontWeight = '700';
                 el.style.color = logo.color;
             };

@@ -170,10 +170,10 @@ body::before {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 46px;
-    height: 46px;
-    padding: 10px;
-    border-radius: 12px;
+    width: 64px;
+    height: 64px;
+    padding: 12px;
+    border-radius: 15px;
     background: rgba(244, 241, 234, 0.03);
     border: 1px solid rgba(244, 241, 234, 0.08);
     will-change: transform, opacity;
@@ -184,6 +184,25 @@ body::before {
     text-decoration: none;
     cursor: pointer;
     transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+/* 星球项在窄屏上适度缩小，避免球面排布过于拥挤 */
+@media (max-width: 768px) {
+    .logo-sphere-item {
+        width: 56px;
+        height: 56px;
+        padding: 11px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-sphere-item {
+        width: 48px;
+        height: 48px;
+        padding: 9px;
+        border-radius: 12px;
+    }
 }
 
 .logo-sphere-item:hover {
